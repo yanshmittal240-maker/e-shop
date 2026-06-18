@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-SHOP | Professional Online Shopping</title>
+    <meta name="description" content="E-SHOP - Your premier destination for fashion, electronics, and accessories. Experience smooth online shopping with global reach.">
+    <meta name="keywords" content="ecommerce, online shopping, electronics, clothing, E-SHOP">
+    <meta property="og:title" content="E-SHOP | Professional Online Shopping">
+    <meta property="og:description" content="Shop the latest trends in fashion and electronics at E-SHOP.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="logo">E-<span>SHOP</span></div>
+                <div class="search-container">
+                    <select id="category-select">
+                        <option>All Categories</option>
+                        <option>Mobile Phones</option>
+                        <option>Laptops</option>
+                        <option>Home Decor</option>
+                    </select>
+                    <div style="position:relative; flex:1;">
+                        <input type="text" id="main-search" placeholder="Search thousands of products..." autocomplete="off">
+                        <div id="search-suggestions" class="suggestions-dropdown"></div>
+                    </div>
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <div class="account-dropdown">
+                        <button class="action-btn"><i class="fas fa-user"></i> My Account</button>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="toggleModal('account-modal')">Profile</a>
+                            <a href="#">Order History</a>
+                            <a href="#">Login / Register</a>
+                        </div>
+                    </div>
+                    <div class="cart-trigger" onclick="toggleModal('cart-modal')">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                        <div class="cart-info">
+                            <small>Total</small>
+                            <strong id="cart-total-display">₹0</strong>
+                        </div>
+                    </div>
+                    <button id="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+                </div>
+                <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="#">Collection</a></li>
+                    <li><a href="#">Lookbook</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin-messages.html">Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container layout-grid">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>Categories</h3>
+            <ul class="category-list" id="sidebar-categories">
+                <li><a href="#" data-filter="all" class="active">All Products</a></li>
+                <li><a href="#" data-filter="Electronics">Electronics</a></li>
+                <li><a href="#" data-filter="Mobile Phones">Mobile Phones</a></li>
+                <li><a href="#" data-filter="Laptops">Laptops</a></li>
+                <li><a href="#" data-filter="Headphones">Headphones</a></li>
+                <li><a href="#" data-filter="Fashion Men">Men's Fashion</a></li>
+                <li><a href="#" data-filter="Fashion Women">Women's Fashion</a></li>
+                <li><a href="#" data-filter="Shoes">Footwear</a></li>
+                <li><a href="#" data-filter="Home Decor">Home Decor</a></li>
+                <li><a href="#" data-filter="Grocery">Grocery</a></li>
+                <li><a href="#" data-filter="Books">Books</a></li>
+            </ul>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="content">
+            <!-- Hero Slider -->
+            <div class="hero-slider">
+                <div class="slides">
+                    <div class="slide active">
+                        <div class="slide-content">
+                            <h2>NEW PRODUCT COLLECTION</h2>
+                            <p>Discover the latest trends in modern fashion.</p>
+                            <button class="btn-primary">Shop Now</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="prev-slide"><i class="fas fa-chevron-left"></i></button>
+                <button class="next-slide"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <!-- Featured Promo Cards -->
+            <div class="promo-cards">
+                <div class="promo-card">
+                    <div class="promo-overlay">
+                        <h3>New Collection</h3>
+                        <p>Up to 40% Off</p>
+                    </div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-overlay">
+                        <h3>Fashion Sale</h3>
+                        <p>Limited Time</p>
+                    </div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-overlay">
+                        <h3>Trending</h3>
+                        <p>Must-have Items</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Sections -->
+            <div class="product-section">
+                <h2 class="section-title">Featured Products</h2>
+                <div class="product-grid" id="product-display"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleModal('cart-modal')">&times;</span>
+            <h2>Your Shopping Cart</h2>
+            <div id="cart-items-list"></div>
+            <div class="cart-summary">
+                <h3>Total: <span id="cart-grand-total">₹0</span></h3>
+                <button class="btn-primary">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="account-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleModal('account-modal')">&times;</span>
+            <div class="profile-header">
+                <img src="https://via.placeholder.com/100" alt="Profile" class="profile-img">
+                <h2 id="username-display">Guest User</h2>
+            </div>
+            <ul class="account-links">
+                <li><i class="fas fa-user-edit"></i> Edit Profile</li>
+                <li><i class="fas fa-box"></i> Order History</li>
+                <li><i class="fas fa-heart"></i> Wishlist</li>
+                <li><i class="fas fa-map-marker-alt"></i> Saved Addresses</li>
+                <li><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>About E-SHOP</h3>
+                <p>Your one-stop destination for premium fashion and electronics.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe for exclusive deals.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email Address">
+                    <button type="submit" class="btn-primary">Join</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

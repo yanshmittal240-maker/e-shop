@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Messages | E-SHOP</title>
+    <link rel="stylesheet" href="style.css"> <!-- Re-use main styles for header/footer -->
+    <link rel="stylesheet" href="admin-messages.css"> <!-- Specific styles for admin page -->
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Section - Re-using the existing header structure -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="logo">E-<span>SHOP</span></div>
+                <div class="search-container">
+                    <select id="category-select">
+                        <option>All Categories</option>
+                        <option>Electronics</option>
+                        <option>Clothing</option>
+                    </select>
+                    <input type="text" id="main-search" placeholder="Search products...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <div class="account-dropdown">
+                        <button class="action-btn"><i class="fas fa-user"></i> My Account</button>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="toggleModal('account-modal')">Profile</a>
+                            <a href="#">Order History</a>
+                            <a href="#">Login / Register</a>
+                        </div>
+                    </div>
+                    <div class="cart-trigger" onclick="toggleModal('cart-modal')">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                        <div class="cart-info">
+                            <small>Total</small>
+                            <strong id="cart-total-display">₹0</strong>
+                        </div>
+                    </div>
+                    <button id="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+                </div>
+                <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Collection</a></li>
+                    <li><a href="#">Lookbook</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin-messages.html">Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container admin-page-content">
+        <h2>Contact Messages</h2>
+        <div class="admin-controls">
+            <button id="clear-all-messages" class="btn-primary btn-danger">Clear All Messages</button>
+        </div>
+        <div class="messages-table-container">
+            <table id="messages-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Messages will be injected here by JavaScript -->
+                </tbody>
+            </table>
+            <p id="no-messages-text" style="text-align: center; margin-top: 20px; display: none;">No contact messages yet.</p>
+        </div>
+    </main>
+
+    <!-- Footer Section - Re-using the existing footer structure -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>About E-SHOP</h3>
+                <p>Your one-stop destination for premium fashion and electronics.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe for exclusive deals.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email Address">
+                    <button type="submit" class="btn-primary">Join</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Re-use main script for dark mode, back-to-top, and modal toggles -->
+    <script src="script.js"></script>
+    <!-- Specific script for admin page functionality -->
+    <script src="admin-messages.js"></script>
+</body>
+</html>

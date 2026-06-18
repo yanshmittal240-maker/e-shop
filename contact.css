@@ -1,0 +1,192 @@
+/* Re-define root variables for consistency, or import a shared variables file */
+:root {
+    --primary-color: #ff6a00;
+    --dark-bg: #1a1a1a;
+    --light-bg: #ffffff;
+    --text-main: #333;
+    --text-muted: #777;
+    --border-color: #eee;
+    --transition: all 0.3s ease;
+    --error-color: #e74c3c;
+    --success-color: #2ecc71;
+}
+
+[data-theme="dark"] {
+    --light-bg: #121212;
+    --text-main: #f4f4f4;
+    --border-color: #333;
+}
+
+/* Specific styles for the contact page layout */
+.contact-page-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Form on left, info on right */
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.contact-form-section h2,
+.contact-info-section h2 {
+    font-size: 2.2em;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.contact-card,
+.contact-info-card {
+    background-color: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.contact-card:hover,
+.contact-info-card:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Form Styling */
+.contact-form .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--light-bg);
+    color: var(--text-main);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb, 255, 106, 0), 0.2); /* Fallback for older browsers */
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.char-counter {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: 5px;
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.85em;
+    margin-top: 5px;
+    display: none; /* Hidden by default, shown by JS */
+}
+
+.contact-form .btn-primary {
+    width: auto;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.loading-spinner {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    display: none; /* Hidden by default */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.success-message {
+    color: var(--success-color);
+    font-weight: 600;
+    margin-top: 20px;
+    text-align: center;
+    display: none; /* Hidden by default */
+}
+
+/* Contact Info Section */
+.contact-info-card p {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: var(--text-main);
+}
+
+.contact-info-card p i {
+    color: var(--primary-color);
+    margin-right: 10px;
+    width: 20px; /* Align icons */
+}
+
+.contact-info-card a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.contact-info-card .social-links {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.contact-info-card .social-links a {
+    font-size: 1.5em;
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+.contact-info-card .social-links a:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.google-map {
+    margin-top: 30px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .contact-page-content {
+        grid-template-columns: 1fr; /* Stack form and info vertically */
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-form-section h2,
+    .contact-info-section h2 {
+        font-size: 1.8em;
+    }
+    .contact-card, .contact-info-card {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | E-SHOP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">E-<span>SHOP</span></a></div>
+                <div class="header-actions">
+                    <div class="cart-trigger" onclick="toggleModal('cart-modal')">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                        <div class="cart-info" style="display:none;">
+                            <strong id="cart-total-display">₹0</strong>
+                        </div>
+                    </div>
+                    <button id="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="breadcrumb">
+            <a href="index.html">Home</a> / <span id="bread-category">Category</span> / <span id="bread-name">Product</span>
+        </nav>
+
+        <div class="product-details-container">
+            <!-- Left: Gallery -->
+            <div class="gallery-section">
+                <div class="main-img-container">
+                    <img id="main-product-img" src="" alt="Product">
+                    <div class="zoom-lens"></div>
+                </div>
+                <div class="thumbnail-list" id="thumbnail-list"></div>
+            </div>
+
+            <!-- Center: Info -->
+            <div class="info-section">
+                <h1 id="product-title">Product Name</h1>
+                <div class="brand-line">Brand: <span id="product-brand" class="accent">Brand</span></div>
+                <div class="rating-line">
+                    <span id="star-rating">⭐⭐⭐⭐⭐</span>
+                    <span class="review-count">(<span id="review-num">0</span> reviews)</span>
+                </div>
+                <hr>
+                <div class="price-section">
+                    <div class="discount-badge" id="discount-pct">-0%</div>
+                    <div class="current-price" id="current-price">₹0</div>
+                    <div class="original-price">List Price: <span id="old-price">₹0</span></div>
+                </div>
+                <div class="description-box">
+                    <h3>About this item</h3>
+                    <p id="product-desc"></p>
+                </div>
+                <div class="specs-box">
+                    <h3>Specifications</h3>
+                    <ul id="product-specs"></ul>
+                </div>
+            </div>
+
+            <!-- Right: Action Box -->
+            <div class="action-section">
+                <div class="action-card">
+                    <div class="current-price" id="action-price">₹0</div>
+                    <div class="stock-status" id="stock-status">In Stock</div>
+                    <div class="qty-selector">
+                        <label>Qty:</label>
+                        <select id="prod-qty">
+                            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary btn-amazon-gold" id="add-to-cart-btn">Add to Cart</button>
+                    <button class="btn-primary btn-amazon-orange" id="buy-now-btn">Buy Now</button>
+                    <button class="btn-secondary" id="wishlist-btn"><i class="far fa-heart"></i> Add to Wishlist</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Sections -->
+        <section class="related-section">
+            <h2>Similar Products</h2>
+            <div class="product-grid" id="similar-products"></div>
+        </section>
+
+        <section class="related-section">
+            <h2>Recently Viewed</h2>
+            <div class="product-grid" id="recent-products"></div>
+        </section>
+    </main>
+
+    <!-- Standard Modals -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleModal('cart-modal')">&times;</span>
+            <h2>Your Shopping Cart</h2>
+            <div id="cart-items-list"></div>
+            <div class="cart-summary">
+                <h3>Total: <span id="cart-grand-total">₹0</span></h3>
+                <button class="btn-primary">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>About E-SHOP</h3>
+                <p>Your premium fashion and electronics destination.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email Address">
+                    <button type="submit" class="btn-primary">Join</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script src="product.js"></script>
+</body>
+</html>

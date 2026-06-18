@@ -1,0 +1,103 @@
+// Central Product Database
+// Consistent naming and image paths are verified here.
+const products = [
+    { 
+        id: 1, 
+        name: "Wireless Bluetooth Headphones", 
+        brand: "AudioMax",
+        price: 4999, 
+        originalPrice: 6249,
+        discount: 20,
+        rating: 4.5,
+        reviews: 128,
+        category: "Headphones", 
+        img: "https://images.unsplash.com/photo-1546435770-a3e426ff472b?q=80&w=800&h=800&auto=format&fit=crop",
+        thumbnails: [
+            "https://images.unsplash.com/photo-1546435770-a3e426ff472b?q=80&w=800&h=800&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=800&h=800&auto=format&fit=crop"
+        ],
+        description: "High-quality wireless sound with long battery life.",
+        specs: { "Brand": "AudioMax", "Category": "Headphones", "Condition": "New" },
+        inStock: true
+    },
+    { 
+        id: 2, 
+        name: "Pro Stereo Headphones", 
+        brand: "Sony",
+        price: 7999, 
+        originalPrice: 9999,
+        discount: 20,
+        rating: 4.8,
+        reviews: 245,
+        category: "Headphones", 
+        img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=800&h=800&auto=format&fit=crop",
+        thumbnails: ["https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=800&h=800&auto=format&fit=crop"],
+        description: "Noise-cancelling professional audio experience.",
+        specs: { "Brand": "Sony", "Category": "Headphones", "Condition": "New" },
+        inStock: true
+    },
+    { 
+        id: 3, 
+        name: "High Performance Laptop", 
+        brand: "TechPro",
+        price: 65000, 
+        originalPrice: 81250,
+        discount: 20,
+        rating: 4.7,
+        reviews: 86,
+        category: "Laptops", 
+        img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=800&h=800&auto=format&fit=crop",
+        thumbnails: ["https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=800&h=800&auto=format&fit=crop"],
+        description: "Fast processing for work and play.",
+        specs: { "Brand": "TechPro", "Category": "Laptops", "Condition": "New" },
+        inStock: true
+    },
+    { 
+        id: 4, 
+        name: "Smartphone Pro Max", 
+        brand: "OnePlus",
+        price: 45000, 
+        originalPrice: 56250,
+        discount: 20,
+        rating: 4.6,
+        reviews: 112,
+        category: "Mobile Phones", 
+        img: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?q=80&w=800&h=800&auto=format&fit=crop",
+        thumbnails: ["https://images.unsplash.com/photo-1616348436168-de43ad0db179?q=80&w=800&h=800&auto=format&fit=crop"],
+        description: "Latest flagship smartphone features.",
+        specs: { "Brand": "OnePlus", "Category": "Mobile Phones", "Condition": "New" },
+        inStock: true
+    },
+    { 
+        id: 5, 
+        name: "Durable Travel Backpack", 
+        brand: "Urban",
+        price: 2499, 
+        originalPrice: 3125,
+        discount: 20,
+        rating: 4.4,
+        reviews: 54,
+        category: "Bags", 
+        img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=800&h=800&auto=format&fit=crop",
+        thumbnails: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=800&h=800&auto=format&fit=crop"],
+        description: "Perfect for long journeys and daily use.",
+        specs: { "Brand": "Urban", "Category": "Bags", "Condition": "New" },
+        inStock: true
+    },
+    { 
+        id: 6, 
+        name: "Classic Leather Handbag", 
+        brand: "Zara",
+        price: 3500, 
+        originalPrice: 4375,
+        discount: 20,
+        rating: 4.9,
+        reviews: 320,
+        category: "Bags", 
+        img: "https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=800&h=800&auto=format&fit=crop",
+        thumbnails: ["https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=800&h=800&auto=format&fit=crop"],
+        description: "Elegant and spacious leather design.",
+        specs: { "Brand": "Zara", "Category": "Bags", "Condition": "New" },
+        inStock: true
+    }
+];
